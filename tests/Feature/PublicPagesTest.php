@@ -105,4 +105,18 @@ class PublicPagesTest extends TestCase
         }
         $this->actingAs($this->createUser())->get('/profilim')->assertOk()->assertSee('name="robots" content="noindex,nofollow"', false);
     }
+
+    public function test_footer_lists_open_app_links_of_published_projects(): void
+    {
+        $this->project('acik-uygulama')->update(['external_url' => 'https://example.test/acik/', 'title' => ['tr' => 'Açık Uygulama'], 'sort_order' => 2]);
+        $this->project('site-ici')->update(['external_url' => '/saat-sayac', 'title' => ['tr' => 'Site İçi Araç'], 'sort_order' => 1]);
+        $this->project('baglantisiz')->update(['title' => ['tr' => 'Bağlantısız Proje']]);
+        $this->project('taslak', false)->update(['external_url' => 'https://example.test/taslak/', 'title' => ['tr' => 'Taslak Uygulama']]);
+
+        $this->get('/hakkimda')->assertOk()
+            ->assertSeeInOrder(['Sosyal Medya', 'Uygulamalar', 'Site İçi Araç', 'Açık Uygulama'])
+            ->assertSee('href="https://example.test/acik/" class="link inline-flex items-center gap-2 text-sm"  target="_blank"', false)
+            ->assertDontSee('href="/saat-sayac" class="link inline-flex items-center gap-2 text-sm"  target="_blank"', false)
+            ->assertDontSee('Bağlantısız Proje')->assertDontSee('Taslak Uygulama')->assertDontSee('Diğer Bağlantılar');
+    }
 }

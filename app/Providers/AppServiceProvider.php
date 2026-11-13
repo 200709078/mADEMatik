@@ -32,6 +32,11 @@ class AppServiceProvider extends ServiceProvider
             catch (\Illuminate\Database\QueryException $e) { $settings=array_map(fn($v)=>$v['tr']??[], config('content')); }
             $view->with('siteSettings',$settings);
         });
+        \Illuminate\Support\Facades\View::composer('layouts.app', function ($view) {
+            try { $apps=\App\Models\Project::published()->whereNotNull('external_url')->where('external_url','!=','')->orderBy('sort_order')->orderBy('id')->get(['id','title','external_url']); }
+            catch (\Illuminate\Database\QueryException $e) { $apps=collect(); }
+            $view->with('footerApps',$apps);
+        });
         \Illuminate\Support\Facades\RateLimiter::for('login', fn (\Illuminate\Http\Request $request) => \Illuminate\Cache\RateLimiting\Limit::perMinute(5)->by(hash('sha256',mb_strtolower((string)$request->input('email')).'|'.$request->ip())));
         \Illuminate\Support\Facades\RateLimiter::for('comments', fn (\Illuminate\Http\Request $request) => \Illuminate\Cache\RateLimiting\Limit::perMinute(5)->by($request->user()?->id ?? $request->ip()));
         \Illuminate\Support\Facades\RateLimiter::for('contact', fn (\Illuminate\Http\Request $request) => \Illuminate\Cache\RateLimiting\Limit::perMinute(3)->by($request->ip()));
