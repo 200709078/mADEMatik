@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.madematik.okey75.deneme",
+      "sha256_cert_fingerprints": ["01:5B:81:0A:DD:A3:09:63:8D:3E:C6:12:FC:AB:14:6E:3D:2E:1A:0A:5A:36:DE:C2:5F:71:A0:9B:FD:78:07:3F"]
+    }
+  }
+]
