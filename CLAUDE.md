@@ -74,4 +74,6 @@ Mevcut PHP kodu sıkı/kompakt yazılmış (az boşluk, tek satırlık metotlar,
 
 ## Canlı DB'yi yerele alma
 
+Canlı yedekler `~/Belgeler/YEDEKLER/mademati_madematik_v2_CANLI_YYMMDD_HHMM.sql` adıyla durur; son iki yedek kalır (kullanıcı kararı 2027-01-01; yenisi denetlenip taşınınca en eskisi silinir). Gerçek veri: içerik okunmaz, depoya girmez.
+
 Kullanıcı phpMyAdmin dökümünü verir (ör. `~/Masaüstü/mademati_madematik_v2_CANLI_YEDEK.sql`; içinde `CREATE DATABASE`/`USE` yok, `DROP TABLE` yok). Adımlar: yerel `mariadb-dump` yedeği `.local/db-backups/`'a → `FOREIGN_KEY_CHECKS=0` ile `madematik_v2` tablolarını düşür → dökümü `--default-character-set=utf8mb4` ile içe aktar → satır sayılarını dökümle karşılaştır, `php artisan migrate:status` kontrol et. Yüklenen dosyalar (`storage/app/public/avatars`, proje medyası) DB'ye dahil değildir; yerelde eksik olabilir.
